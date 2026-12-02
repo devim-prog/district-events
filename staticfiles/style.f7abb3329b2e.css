@@ -1,0 +1,720 @@
+
+/* =========================================
+   DISTRICT EVENTS - PREMIUM DESIGN
+========================================= */
+/* LOGOUT BUTTON */
+nav form button {
+    background-color: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav form button:hover {
+    background-color: #FF6B5A;
+    border-color: #FF6B5A;
+    color: white;
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #172554;
+    --violet: #5145CD;
+    --coral: #FF6B5A;
+    --dark: #172033;
+    --muted: #718096;
+    --light: #F5F6FC;
+    --white: #FFFFFF;
+    --border: #E7EAF2;
+    --shadow: 0 10px 35px rgba(23,37,84,0.08);
+}
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    margin: 0;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Outfit', Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    background: var(--navy);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h1 {
+    color: white;
+    font-size: 27px;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.13);
+    color: #FFB3A9;
+}
+
+nav form {
+    margin: 0;
+}
+
+nav button {
+    border: 1px solid rgba(255,255,255,0.4);
+    background: transparent;
+    color: white;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    background: var(--coral);
+    border-color: var(--coral);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+main {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.button {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: #E65345;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(255,107,90,0.25);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.events-hero {
+    min-height: 440px;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 55px;
+    background:
+        linear-gradient(90deg, rgba(16,24,55,0.88), rgba(23,37,84,0.35)),
+        url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=90');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-tag {
+    color: var(--coral);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.events-hero h2 {
+    color: white;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    margin: 18px 0;
+}
+
+.events-hero h2 span {
+    color: #FF9C8F;
+}
+
+.events-hero p {
+    color: #E5E7EB;
+    font-size: 16px;
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   CATEGORY SECTION
+========================================= */
+
+.event-categories,
+.events-section {
+    background: white;
+    padding: 35px;
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.event-categories h2,
+.events-section h2 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 5px 0;
+}
+
+.event-categories > p,
+.section-heading p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.category-card {
+    display: block;
+    background: #F6F6FF;
+    border: 1px solid #E9E8FF;
+    padding: 22px 10px;
+    border-radius: 13px;
+    text-align: center;
+    color: var(--navy);
+    transition: 0.3s;
+}
+
+.category-card span {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.category-card h3 {
+    font-size: 15px;
+    margin: 0;
+    color: inherit;
+}
+
+.category-card:hover {
+    background: var(--navy);
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================
+   EVENT GRID
+========================================= */
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 28px;
+    align-items: stretch;
+}
+
+.event-card {
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(23,37,84,0.05);
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(23,37,84,0.13);
+}
+
+.event-image {
+    height: 215px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.event-card:hover .event-image img {
+    transform: scale(1.08);
+}
+
+.event-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--violet);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.event-details {
+    padding: 21px;
+}
+
+.event-date {
+    color: var(--violet);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.event-details h3 {
+    color: var(--navy);
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.event-details > p:not(.event-date):not(.event-location) {
+    color: var(--muted);
+    font-size: 14px;
+    min-height: 65px;
+}
+
+.event-location {
+    color: #64748B;
+    font-size: 13px;
+}
+
+.event-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 15px;
+}
+
+.event-price {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.event-price small {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.event-cta {
+    text-align: center;
+    padding: 50px 25px;
+    border-radius: 17px;
+    color: white;
+    background: linear-gradient(120deg, var(--navy), var(--violet));
+}
+
+.event-cta h2 {
+    color: white;
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.event-cta p {
+    color: #E5E7EB;
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   HOMEPAGE AND GENERAL SECTIONS
+========================================= */
+
+main > section:not(.events-hero):not(.event-categories):not(.events-section):not(.event-cta) {
+    background: white;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.welcome {
+    text-align: center;
+}
+
+.welcome figure img,
+figure img {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+figcaption {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px;
+}
+
+.category {
+    padding: 18px;
+    background: #F8F8FF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 12px 0;
+    transition: 0.3s;
+}
+
+.category:hover {
+    transform: translateY(-3px);
+    border-color: var(--violet);
+}
+
+/* =========================================
+   PAGE TITLE AND OLD EVENT LIST
+========================================= */
+
+.page-title {
+    text-align: center;
+    background: #EDEEFF;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.page-title h2 {
+    color: var(--navy);
+}
+
+.event {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.event h2 {
+    color: var(--navy);
+}
+
+/* =========================================
+   BOOKING FORM
+========================================= */
+
+.form-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+form {
+    margin-top: 15px;
+}
+
+label {
+    display: block;
+    color: var(--navy);
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #D8DCE8;
+    border-radius: 8px;
+    background: #FAFBFF;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(81,69,205,0.1);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: var(--navy);
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+tr:hover {
+    background: #F3F2FF;
+}
+
+caption {
+    color: var(--navy);
+    font-weight: 700;
+    padding: 12px;
+}
+
+/* =========================================
+   NOTICE AND SUMMARY
+========================================= */
+
+.notice,
+.booking-info {
+    background: #EEF2FF;
+    border-left: 5px solid var(--violet);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.total-box {
+    background: #FFF1EF;
+    border-left: 5px solid var(--coral);
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.booking-summary {
+    display: none;
+    background: #ECFDF5;
+    border-left: 5px solid #10B981;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    margin-top: 40px;
+}
+
+footer h2 {
+    color: white;
+    margin-top: 0;
+}
+
+footer p {
+    color: #D5DBE9;
+    margin: 5px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .header {
+        justify-content: center;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    main {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .header {
+        padding: 16px 10px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav a,
+    nav button {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .events-hero {
+        min-height: 400px;
+        padding: 25px;
+    }
+
+    .events-hero h2 {
+        font-size: 36px;
+    }
+
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .event-categories,
+    .events-section {
+        padding: 20px;
+    }
+
+    .event-bottom {
+        flex-wrap: wrap;
+    }
+
+    .event-cta h2 {
+        font-size: 24px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    main > section:not(.events-hero):not(.event-categories):not(.events-section):not(.event-cta) {
+        padding: 18px;
+    }
+}
+
+/* =========================================
+   SHARE MEMORY FORM - EVENT DROPDOWN
+========================================= */
+
+/* Match the event dropdown with the other form fields */
+form select {
+    width: 100%;
+    max-width: 100%;
+    padding: 13px 15px;
+    margin-top: 7px;
+    border: 1px solid #D8DCE8;
+    border-radius: 12px;
+    background: #FAFBFF;
+    color: var(--dark);
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+form select:focus {
+    outline: none;
+    border-color: var(--violet);
+    box-shadow: 0 0 0 3px rgba(81,69,205,0.1);
+}
+
+form select option {
+    background: white;
+    color: var(--dark);
+}

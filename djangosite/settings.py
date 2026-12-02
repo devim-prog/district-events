@@ -7,6 +7,9 @@ Configured for local development and Render deployment.
 import os
 from pathlib import Path
 
+import dj_database_url
+
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -21,16 +24,26 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
-# Render provides this environment variable automatically.
-RENDER_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+# Render provides this automatically
+RENDER_HOSTNAME = os.environ.get(
+    "RENDER_EXTERNAL_HOSTNAME", ""
+)
+
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+]
 
 if RENDER_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_HOSTNAME)
 
-# Optional extra hosts, separated by commas.
-EXTRA_ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "")
+
+# Additional allowed hosts, if required
+EXTRA_ALLOWED_HOSTS = os.environ.get(
+    "ALLOWED_HOSTS", ""
+)
+
 if EXTRA_ALLOWED_HOSTS:
     ALLOWED_HOSTS.extend(
         host.strip()
@@ -38,7 +51,8 @@ if EXTRA_ALLOWED_HOSTS:
         if host.strip()
     )
 
-# Allow Django forms to submit securely from your Render URL.
+
+# CSRF trusted origins for Render
 CSRF_TRUSTED_ORIGINS = []
 
 if RENDER_HOSTNAME:
@@ -69,7 +83,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
 
-    # WhiteNoise serves static files in production.
+    # Serve static files on Render
     "whitenoise.middleware.WhiteNoiseMiddleware",
 
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -119,12 +133,27 @@ WSGI_APPLICATION = "djangosite.wsgi.application"
 # DATABASE
 # --------------------------------------------------
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
+    # Render PostgreSQL database
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+
+else:
+    # Local development database
+    # Your existing SQLite database remains unchanged
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # --------------------------------------------------
@@ -173,18 +202,19 @@ USE_TZ = True
 
 
 # --------------------------------------------------
-# STATIC FILES (CSS, JAVASCRIPT, IMAGES)
+# STATIC FILES
 # --------------------------------------------------
 
 STATIC_URL = "/static/"
 
-# Render collects static files into this directory.
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# WhiteNoise compressed static-file storage.
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": (
+            "django.core.files.storage."
+            "FileSystemStorage"
+        ),
     },
     "staticfiles": {
         "BACKEND": (
@@ -196,7 +226,7 @@ STORAGES = {
 
 
 # --------------------------------------------------
-# MEDIA FILES (UPLOADED PHOTOS AND FILES)
+# MEDIA FILES
 # --------------------------------------------------
 
 MEDIA_URL = "/media/"

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }} - District Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F7FA;
+            padding: 30px;
+            color: #172554;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button, .back {
+            display: inline-block;
+            padding: 12px 18px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background: #FF6B5A;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #e65345;
+        }
+
+        .back {
+            background: #172554;
+        }
+
+        .error {
+            color: #DC2626;
+            margin-top: 5px;
+        }
+
+        .help {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .current-image {
+            margin-top: 15px;
+        }
+
+        .current-image img {
+            max-width: 250px;
+            max-height: 200px;
+            border-radius: 8px;
+            display: block;
+            margin-top: 10px;
+        }
+
+        /* MULTIPLE DATE SELECTOR */
+        .date-picker-box {
+            margin-top: 10px;
+            padding: 15px;
+            background: #F8FAFC;
+            border: 1px solid #D8DEEA;
+            border-radius: 8px;
+        }
+
+        .date-picker-box input {
+            margin-top: 0;
+        }
+
+        .date-picker-box button {
+            margin-top: 10px;
+        }
+
+        .selected-dates {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .date-chip {
+            background: #E0F2FE;
+            color: #075985;
+            border-radius: 20px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .date-chip button {
+            margin: 0;
+            padding: 2px 7px;
+            background: #DC2626;
+            border-radius: 50%;
+            font-size: 12px;
+        }
+
+        .date-chip button:hover {
+            background: #991B1B;
+        }
+
+        #id_schedule {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ title }}</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            {% if field.name == 'schedule' %}
+
+                <label>Event Dates</label>
+
+                {{ field }}
+
+                <div class="date-picker-box">
+                    <p class="help">
+                        Select a date and click Add Date.
+                        You can add multiple dates.
+                    </p>
+
+                    <input type="date" id="datePicker">
+
+                    <button type="button" id="addDateBtn">
+                        Add Date
+                    </button>
+
+                    <div class="selected-dates" id="selectedDates"></div>
+                </div>
+
+            {% else %}
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.name == 'image' and form.instance.image %}
+                    <div class="current-image">
+                        <p>Current uploaded image:</p>
+                        <img src="{{ form.instance.image.url }}" alt="Current event image">
+                    </div>
+                {% endif %}
+
+            {% endif %}
+
+            {% if field.errors %}
+                <div class="error">
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            <div class="error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <button type="submit">Save Event</button>
+
+        <a href="{% url 'manage_events' %}" class="back">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+    const scheduleField = document.getElementById("id_schedule");
+    const datePicker = document.getElementById("datePicker");
+    const addDateBtn = document.getElementById("addDateBtn");
+    const selectedDatesContainer = document.getElementById("selectedDates");
+
+    let selectedDates = [];
+
+    // Load existing dates stored in the schedule field
+    if (scheduleField.value.trim()) {
+        selectedDates = scheduleField.value
+            .split(",")
+            .map(date => date.trim())
+            .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date));
+    }
+
+    function formatDate(dateString) {
+        const parts = dateString.split("-");
+        return parts[2] + "/" + parts[1] + "/" + parts[0];
+    }
+
+    function updateScheduleField() {
+        scheduleField.value = selectedDates.join(", ");
+    }
+
+    function renderDates() {
+        selectedDatesContainer.innerHTML = "";
+
+        selectedDates.sort();
+
+        selectedDates.forEach(function(date) {
+            const chip = document.createElement("div");
+            chip.className = "date-chip";
+
+            const text = document.createElement("span");
+            text.textContent = formatDate(date);
+
+            const removeBtn = document.createElement("button");
+            removeBtn.type = "button";
+            removeBtn.textContent = "×";
+            removeBtn.title = "Remove date";
+
+            removeBtn.onclick = function() {
+                selectedDates = selectedDates.filter(d => d !== date);
+                updateScheduleField();
+                renderDates();
+            };
+
+            chip.appendChild(text);
+            chip.appendChild(removeBtn);
+
+            selectedDatesContainer.appendChild(chip);
+        });
+
+        updateScheduleField();
+    }
+
+    addDateBtn.addEventListener("click", function() {
+        const date = datePicker.value;
+
+        if (!date) {
+            alert("Please select a date first.");
+            return;
+        }
+
+        if (selectedDates.includes(date)) {
+            alert("This date has already been added.");
+            return;
+        }
+
+        selectedDates.push(date);
+        datePicker.value = "";
+
+        renderDates();
+    });
+
+    renderDates();
+</script>
+
+</body>
+</html>

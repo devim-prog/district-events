@@ -1,0 +1,706 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Memories | Gallery</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F6F5FA;
+            color: #24304F;
+        }
+
+        /* NAVBAR */
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        header nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            color: #FF9B91;
+        }
+
+        .logout-link {
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 9px 15px;
+            border-radius: 8px;
+        }
+
+        .logout-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* GALLERY HEADING */
+        .gallery-heading {
+            max-width: 1450px;
+            margin: 35px auto 10px;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .heading-text h2 {
+            font-size: 30px;
+            margin: 0 0 10px;
+            color: #263456;
+        }
+
+        .heading-text p {
+            color: #7B8499;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #FF6B5A;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .share-button:hover {
+            background: #E85A4A;
+            transform: translateY(-2px);
+        }
+
+        /* GALLERY GRID */
+        .gallery {
+            max-width: 1450px;
+            margin: 25px auto 50px;
+            padding: 0 25px;
+
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* MEMORY CARD */
+        .post-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(35,45,75,0.06);
+            border: 1px solid #ECEEF4;
+
+            display: flex;
+            flex-direction: column;
+
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(35,45,75,0.11);
+        }
+
+        /* PHOTO SLIDESHOW */
+        .post-slider {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            background: #F1EEF8;
+        }
+
+        .slides {
+            position: relative;
+            width: 100%;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* SLIDER ARROWS */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+
+            width: 38px;
+            height: 38px;
+
+            border: none;
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.95);
+            color: #263456;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            cursor: pointer;
+            z-index: 5;
+
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            transition: 0.2s;
+        }
+
+        .slider-arrow:hover {
+            background: #6250BD;
+            color: white;
+        }
+
+        .slider-arrow.prev {
+            left: 12px;
+        }
+
+        .slider-arrow.next {
+            right: 12px;
+        }
+
+        /* SLIDER DOTS */
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 12px 0 5px;
+            background: white;
+        }
+
+        .slider-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D8D6E4;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: 0.2s;
+        }
+
+        .slider-dot.active {
+            background: #6250BD;
+            transform: scale(1.15);
+        }
+
+        /* INDIVIDUAL PHOTO DOWNLOAD */
+        .photo-download-area {
+            text-align: center;
+            padding: 8px 0;
+            background: white;
+        }
+
+        .single-download {
+            display: inline-block;
+            background: #F3F0FF;
+            color: #6250BD;
+            padding: 6px 11px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .single-download:hover {
+            background: #6250BD;
+            color: white;
+        }
+
+        /* CARD CONTENT */
+        .post-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .post-content h3 {
+            color: #263456;
+            font-size: 21px;
+            margin: 0 0 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .event-details {
+            color: #7B8499;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .caption {
+            color: #46516B;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-top: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .posted-by {
+            border-top: 1px solid #ECEEF3;
+            padding-top: 12px;
+            margin-top: auto;
+            padding-top: 15px;
+            color: #6250BD;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ACTION BUTTONS */
+        .post-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 7px 11px;
+            border-radius: 7px;
+            text-decoration: none;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            border: 1px solid transparent;
+            transition: 0.2s;
+        }
+
+        /* DOWNLOAD ALL */
+        .download-button {
+            background: #F1EEFF;
+            color: #6250BD;
+            border-color: #E2DCFF;
+        }
+
+        .download-button:hover {
+            background: #6250BD;
+            color: white;
+        }
+
+        /* EDIT */
+        .edit-button {
+            background: #E9F7F3;
+            color: #128578;
+            border-color: #CDEBE2;
+        }
+
+        .edit-button:hover {
+            background: #128578;
+            color: white;
+        }
+
+        /* DELETE */
+        .delete-button {
+            background: #FFF1EF;
+            color: #D95B58;
+            border-color: #F5D7D3;
+        }
+
+        .delete-button:hover {
+            background: #D95B58;
+            color: white;
+        }
+
+        /* EMPTY STATE */
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: white;
+            padding: 55px 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(35,45,75,0.07);
+        }
+
+        .empty h2 {
+            color: #263456;
+        }
+
+        .empty p {
+            color: #7B8499;
+        }
+
+        .empty-button {
+            display: inline-block;
+            background: #FF6B5A;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .empty-button:hover {
+            background: #E85A4A;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #172554;
+            color: white;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: #D5DCEE;
+        }
+
+        /* TABLET */
+        @media (max-width: 1000px) {
+            .gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+
+            .gallery-heading {
+                padding: 0 15px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .heading-text h2 {
+                font-size: 25px;
+            }
+
+            .slide img {
+                height: 250px;
+            }
+
+            .post-actions {
+                gap: 6px;
+            }
+
+            .action-button {
+                padding: 7px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <h1>District Memories</h1>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'events' %}">Explore Events</a>
+        <a href="{% url 'bookings' %}">Book Now</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'create_post' %}">Share Memory</a>
+            <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- GALLERY HEADING -->
+<section class="gallery-heading">
+
+    <div class="heading-text">
+        <h2>District Memories</h2>
+        <p>
+            Explore moments, experiences and memories shared by our community.
+        </p>
+    </div>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'create_post' %}" class="share-button">
+            + Share Memory
+        </a>
+    {% endif %}
+
+</section>
+
+<!-- GALLERY -->
+<main class="gallery">
+
+    {% for post in posts %}
+
+        <article class="post-card">
+
+            <!-- PHOTO SLIDER -->
+            <div class="post-slider">
+
+                <div class="slides">
+
+                    {% for photo in post.photos.all %}
+
+                        <div class="slide {% if forloop.first %}active{% endif %}">
+
+                            <img src="{{ photo.image.url }}"
+                                 alt="{{ post.event_name }}">
+
+                            <div class="photo-download-area">
+
+                                <a href="{% url 'download_single_photo' photo.id %}"
+                                   class="single-download">
+                                    ↓ Download
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        {% if post.photo %}
+
+                            <div class="slide active">
+
+                                <img src="{{ post.photo.url }}"
+                                     alt="{{ post.event_name }}">
+
+                            </div>
+
+                        {% else %}
+
+                            <div style="padding: 40px; text-align: center;">
+                                No photographs available.
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                {% if post.photos.count > 1 %}
+
+                    <button type="button"
+                            class="slider-arrow prev"
+                            aria-label="Previous photo">
+                        &#10094;
+                    </button>
+
+                    <button type="button"
+                            class="slider-arrow next"
+                            aria-label="Next photo">
+                        &#10095;
+                    </button>
+
+                    <div class="slider-dots">
+
+                        {% for photo in post.photos.all %}
+
+                            <button type="button"
+                                    class="slider-dot {% if forloop.first %}active{% endif %}"
+                                    aria-label="Go to photo {{ forloop.counter }}">
+                            </button>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <!-- MEMORY DETAILS -->
+            <div class="post-content">
+
+                <h3>{{ post.event_name }}</h3>
+
+                <div class="event-details">
+                    📅 {{ post.event_date|date:"d M Y" }}<br>
+                    📍 {{ post.location }}
+                </div>
+
+                <p class="caption">
+                    {{ post.caption }}
+                </p>
+
+                <div class="posted-by">
+                    Shared by {{ post.user.username }}
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="post-actions">
+
+                    <a href="{% url 'download_post_photos' post.id %}"
+                       class="action-button download-button">
+                        ↓ Download All
+                    </a>
+
+                    {% if user.is_authenticated %}
+
+                        {% if post.user == user or user.is_superuser %}
+
+                            <a href="{% url 'edit_memory' post.id %}"
+                               class="action-button edit-button">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'delete_memory' post.id %}"
+                               class="action-button delete-button">
+                                Delete
+                            </a>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty">
+
+            <h2>No memories shared yet!</h2>
+
+            <p>Be the first to share your experience.</p>
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'create_post' %}" class="empty-button">
+                    Share Your First Memory
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h3>District Memories</h3>
+    <p>Discover. Share. Remember.</p>
+    <p>&copy; 2026 District Events</p>
+</footer>
+
+<!-- SLIDESHOW JAVASCRIPT -->
+<script>
+    document.querySelectorAll(".post-slider").forEach(function(slider) {
+
+        const slides = slider.querySelectorAll(".slide");
+        const dots = slider.querySelectorAll(".slider-dot");
+        const prevButton = slider.querySelector(".prev");
+        const nextButton = slider.querySelector(".next");
+
+        if (slides.length <= 1) {
+            return;
+        }
+
+        let currentIndex = 0;
+
+        function showSlide(index) {
+
+            currentIndex = (index + slides.length) % slides.length;
+
+            slides.forEach(function(slide, i) {
+                slide.classList.toggle("active", i === currentIndex);
+            });
+
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle("active", i === currentIndex);
+            });
+        }
+
+        if (prevButton) {
+            prevButton.addEventListener("click", function() {
+                showSlide(currentIndex - 1);
+            });
+        }
+
+        if (nextButton) {
+            nextButton.addEventListener("click", function() {
+                showSlide(currentIndex + 1);
+            });
+        }
+
+        dots.forEach(function(dot, index) {
+
+            dot.addEventListener("click", function() {
+                showSlide(index);
+            });
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

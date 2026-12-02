@@ -1,0 +1,519 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Event | District Events</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .booking-page {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .booking-hero {
+            background: linear-gradient(120deg, #172554, #5145CD);
+            color: white;
+            padding: 45px;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .booking-hero h2 {
+            color: white;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .booking-hero p {
+            color: #E5E7EB;
+            font-size: 17px;
+        }
+
+        .booking-info {
+            background: #EEF2FF;
+            border-left: 5px solid #5145CD;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .booking-info h3 {
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .booking-info li {
+            margin: 10px 0;
+            color: #334155;
+        }
+
+        .booking-form-card {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-form-card h2 {
+            color: #172554;
+            margin-bottom: 25px;
+        }
+
+        .booking-field {
+            margin-bottom: 22px;
+        }
+
+        .booking-field label {
+            display: block;
+            color: #172554;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .booking-field input,
+        .booking-field select,
+        .booking-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #D8DEEA;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #FAFBFF;
+            outline: none;
+        }
+
+        .booking-field input:focus,
+        .booking-field select:focus,
+        .booking-field textarea:focus {
+            border-color: #5145CD;
+            box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.1);
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .payment-options input {
+            width: auto;
+        }
+
+        .terms-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            color: #334155;
+        }
+
+        .terms-option input {
+            width: auto;
+        }
+
+        .total-box {
+            background: #EEF2FF;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .total-box h3 {
+            color: #172554;
+            margin: 0;
+        }
+
+        .submit-button {
+            background: #FF6B5A;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #E65345;
+            transform: translateY(-2px);
+        }
+
+        .booking-error {
+            color: #DC2626;
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 700px) {
+            .booking-page {
+                width: 94%;
+            }
+
+            .booking-hero,
+            .booking-form-card {
+                padding: 25px;
+            }
+
+            .payment-options {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        .booking-hero {
+            background: linear-gradient(120deg, #172554, #5145CD) !important;
+            color: white !important;
+            padding: 45px !important;
+            border-radius: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .booking-hero h2 {
+            display: block !important;
+            color: #FFFFFF !important;
+            font-size: 34px !important;
+            margin-bottom: 12px;
+        }
+
+        .booking-hero p {
+            color: #E5E7EB !important;
+            font-size: 17px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>District Events</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'events' %}">Explore Events</a>
+            <a href="{% url 'bookings' %}">Book Now</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="booking-page">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="booking-hero">
+            <h2>Book Your Event</h2>
+            <p>
+                Your next unforgettable experience is just a booking away.
+                Choose your event and reserve your tickets!
+            </p>
+        </section>
+
+        <!-- SERVER-SIDE VALIDATION ERROR -->
+        {% if error %}
+            <p class="booking-error">
+                {{ error }}
+            </p>
+        {% endif %}
+
+        <!-- BOOKING INFORMATION -->
+        <aside class="booking-info">
+            <h3>Before You Book</h3>
+
+            <ul>
+                <li>Choose your preferred event.</li>
+                <li>Enter your correct contact details.</li>
+                <li>Select the number of tickets.</li>
+                <li>Choose your payment method.</li>
+            </ul>
+        </aside>
+
+        <!-- BOOKING FORM -->
+        <section class="booking-form-card">
+
+            <h2>Booking Form</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- NAME -->
+                <div class="booking-field">
+                    <label for="name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        value="{{ form_data.name|default:'' }}"
+                        required>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="booking-field">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        value="{{ form_data.email|default:'' }}"
+                        required>
+                </div>
+
+                <!-- EVENT SELECTION -->
+                <div class="booking-field">
+                    <label for="event">Select Event</label>
+
+                    <select
+                        id="event"
+                        name="event"
+                        onchange="calculateTotal(); updateAvailableDates()"
+                        required>
+
+                        <option value="" data-price="0" data-dates="">
+                            -- Select an Event --
+                        </option>
+
+                        {% for event in events %}
+                            <option
+                                value="{{ event.id }}"
+                                data-price="{{ event.ticket_price }}"
+                                data-dates="{{ event.schedule }}"
+                                {% if selected_event and selected_event.id == event.id %}selected{% elif form_data.event == event.id|stringformat:"s" %}selected{% endif %}>
+
+                                {{ event.event_name }} - ₹{{ event.ticket_price }}
+
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <!-- NUMBER OF TICKETS -->
+                <div class="booking-field">
+                    <label for="tickets">Number of Tickets</label>
+
+                    <input
+                        type="number"
+                        id="tickets"
+                        name="tickets"
+                        min="1"
+                        max="10"
+                        placeholder="Enter number of tickets"
+                        value="{{ form_data.tickets|default:'' }}"
+                        oninput="calculateTotal()"
+                        required>
+                </div>
+
+                <!-- AVAILABLE DATE -->
+                <div class="booking-field">
+                    <label for="date">Preferred Date</label>
+
+                    <select id="date" name="date" required>
+                        <option value="">-- Select an available date --</option>
+                    </select>
+
+                    <small id="date-help"
+                        style="display:block; margin-top:8px; color:#64748B;">
+                        Select an event first to see its available dates.
+                    </small>
+                </div>
+
+                <!-- PAYMENT OPTIONS -->
+                <div class="booking-field">
+                    <label>Payment Method</label>
+
+                    <div class="payment-options">
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="upi"
+                                {% if form_data.payment == 'upi' %}checked{% endif %}
+                                required>
+                            UPI
+                        </label>
+
+                        <label>
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="card"
+                                {% if form_data.payment == 'card' %}checked{% endif %}>
+                            Card
+                        </label>
+
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL MESSAGE -->
+                <div class="booking-field">
+                    <label for="message">Additional Message</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Any special requests?">{{ form_data.message|default:'' }}</textarea>
+                </div>
+
+                <!-- TERMS -->
+                <div class="terms-option">
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        name="terms"
+                        {% if form_data.terms %}checked{% endif %}
+                        required>
+
+                    <label for="terms">
+                        I agree to the booking terms.
+                    </label>
+                </div>
+
+                <!-- DYNAMIC TOTAL -->
+                <div class="total-box">
+                    <h3 id="total">Total Price = ₹0</h3>
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit" class="submit-button">
+                    Confirm Booking →
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>District Events</strong></p>
+        <p>Discover. Enjoy. Book.</p>
+        <p>&copy; 2026 District Events. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+
+    <!-- DATE SELECTION AND TOTAL CALCULATION -->
+    <script>
+       function updateAvailableDates() {
+    const eventSelect = document.getElementById("event");
+    const dateSelect = document.getElementById("date");
+    const dateHelp = document.getElementById("date-help");
+    const previouslySelectedDate = "{{ form_data.date|default:'' }}";
+
+    dateSelect.innerHTML =
+        '<option value="">-- Select an available date --</option>';
+
+    const selectedOption = eventSelect.options[eventSelect.selectedIndex];
+
+    if (!selectedOption || !selectedOption.value) {
+        dateHelp.textContent =
+            "Select an event first to see its available dates.";
+        return;
+    }
+
+    const schedule = selectedOption.dataset.dates || "";
+
+    // Get today's date in local time
+    const today = new Date();
+    const todayString =
+        today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    // Extract valid dates and remove past dates
+    const dates = schedule
+        .split(",")
+        .map(d => d.trim())
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .filter(d => d >= todayString);
+
+    if (dates.length === 0) {
+        dateHelp.textContent =
+            "No upcoming dates are available for this event.";
+        return;
+    }
+
+    // Sort dates chronologically
+    dates.sort();
+
+    dates.forEach(date => {
+        const option = document.createElement("option");
+        option.value = date;
+
+        const parts = date.split("-");
+
+        option.textContent = new Date(
+            parts[0], parts[1] - 1, parts[2]
+        ).toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        if (date === previouslySelectedDate) {
+            option.selected = true;
+        }
+
+        dateSelect.appendChild(option);
+    });
+
+    dateHelp.textContent =
+        "Choose one of the upcoming dates listed for this event.";
+}
+        function calculateTotal() {
+            const eventSelect = document.getElementById("event");
+            const ticketsInput = document.getElementById("tickets");
+            const totalDisplay = document.getElementById("total");
+
+            const selectedOption =
+                eventSelect.options[eventSelect.selectedIndex];
+
+            const price = Number(selectedOption.dataset.price) || 0;
+            const tickets = Number(ticketsInput.value) || 0;
+
+            const total = price * tickets;
+
+            totalDisplay.innerHTML =
+                "Total Price = ₹" + total.toFixed(2);
+        }
+
+        calculateTotal();
+        updateAvailableDates();
+    </script>
+
+</body>
+</html>

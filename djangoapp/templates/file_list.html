@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uploaded Event Files</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F7FA;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        .file-item {
+            padding: 15px;
+            margin: 12px 0;
+            background: #F5F7FA;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #5145CD;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            background: #5145CD;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Uploaded Event Files</h1>
+
+    {% for item in files %}
+        <div class="file-item">
+            <h3>{{ item.title }}</h3>
+
+            <p>Uploaded on: {{ item.uploaded_at }}</p>
+
+            <a href="{% url 'download_file' item.id %}">
+                Download File
+            </a>
+        </div>
+
+    {% empty %}
+        <p>No files have been uploaded yet.</p>
+    {% endfor %}
+
+    <a class="button" href="{% url 'upload_file' %}">
+        Upload New File
+    </a>
+
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+
+</div>
+
+</body>
+</html>
+```

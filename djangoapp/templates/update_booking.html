@@ -1,0 +1,120 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Update Booking - District Events</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #F5F7FA;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        form {
+            background-color: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #2563EB;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Update Booking</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name:</label>
+        <input type="text" name="name"
+               value="{{ booking.name }}" required>
+
+        <label>Email:</label>
+        <input type="email" name="email"
+               value="{{ booking.email }}" required>
+
+        <label>Select Event:</label>
+        <select name="event" required>
+            {% for event in events %}
+                <option value="{{ event.id }}"
+                    {% if booking.event_record_id == event.id %}selected{% endif %}>
+                    {{ event.event_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Number of Tickets:</label>
+        <input type="number" name="tickets"
+               value="{{ booking.tickets }}"
+               min="1" max="10" required>
+
+        <label>Preferred Date:</label>
+        <input type="date" name="date"
+               value="{{ booking.date|date:'Y-m-d' }}" required>
+
+        <label>Payment Method:</label>
+
+        <select name="payment" required>
+            <option value="upi"
+                {% if booking.payment_method == "upi" %}selected{% endif %}>
+                UPI
+            </option>
+
+            <option value="card"
+                {% if booking.payment_method == "card" %}selected{% endif %}>
+                Card
+            </option>
+
+            <option value="venue"
+                {% if booking.payment_method == "venue" %}selected{% endif %}>
+                Pay at Venue
+            </option>
+        </select>
+
+        <label>Additional Message:</label>
+        <textarea name="message" rows="4">{{ booking.message }}</textarea>
+
+        <button type="submit">Update Booking</button>
+    </form>
+
+    <a href="{% url 'booking_list' %}">Back to All Bookings</a>
+
+</body>
+</html>

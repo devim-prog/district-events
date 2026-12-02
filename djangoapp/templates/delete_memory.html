@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Memory | District</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F7FA;
+            color: #172554;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(23, 37, 84, 0.08);
+        }
+
+        h2 {
+            color: #DC2626;
+        }
+
+        .warning {
+            background: #FEF2F2;
+            color: #991B1B;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        button {
+            background: #DC2626;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #991B1B;
+        }
+
+        .cancel {
+            display: inline-block;
+            margin-left: 12px;
+            padding: 12px 20px;
+            background: #E5E7EB;
+            color: #172554;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #172554;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>District Memories 📸</h1>
+</header>
+
+<div class="container">
+
+    <h2>Delete Memory?</h2>
+
+    <div class="warning">
+        <p>
+            Are you sure you want to delete
+            <strong>{{ post.event_name }}</strong>?
+        </p>
+
+        <p>This action cannot be undone. All photos associated with this memory will also be deleted.</p>
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Yes, Delete Memory</button>
+
+        <a href="{% url 'gallery' %}" class="cancel">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+<footer>
+    <p>&copy; 2026 District Events</p>
+</footer>
+
+</body>
+</html>

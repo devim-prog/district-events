@@ -1,0 +1,207 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events | District Events</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>District Events</h1>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'events' %}">Explore Events</a>
+        <a href="{% url 'bookings' %}">Book Now</a>
+        <a href="{% url 'gallery' %}">Gallery</a>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="events-hero">
+        <div class="hero-content">
+            <span class="hero-tag">DISCOVER YOUR NEXT EXPERIENCE</span>
+            <h2>Find Your Next <span>Unforgettable Moment.</span></h2>
+            <p>From live concerts to food festivals, discover exciting experiences and make memories that last forever.</p>
+            <a href="#upcoming-events" class="button">Explore Events →</a>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="event-categories">
+        <h2>Explore Categories</h2>
+        <p>Find something that matches your mood.</p>
+
+        <div class="category-grid">
+
+            <a href="#music" class="category-card">
+                <span>🎵</span>
+                <h3>Music</h3>
+            </a>
+
+            <a href="#comedy" class="category-card">
+                <span>🎤</span>
+                <h3>Comedy</h3>
+            </a>
+
+            <a href="#food" class="category-card">
+                <span>🍔</span>
+                <h3>Food</h3>
+            </a>
+
+            <a href="#culture" class="category-card">
+                <span>🎭</span>
+                <h3>Culture</h3>
+            </a>
+
+            <a href="#sports" class="category-card">
+                <span>⚽</span>
+                <h3>Sports</h3>
+            </a>
+
+            <a href="#art" class="category-card">
+                <span>🎨</span>
+                <h3>Art</h3>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="events-section" id="upcoming-events">
+
+        <div class="section-heading">
+            <span class="hero-tag">HANDPICKED FOR YOU</span>
+            <h2>Events</h2>
+            <p>Discover experiences worth stepping out for.</p>
+        </div>
+
+        <!-- AJAX SEARCH -->
+        <div class="event-search" style="max-width:600px;margin:25px auto;">
+            <input
+                type="search"
+                id="eventSearch"
+                placeholder="Search events by name, category or location..."
+                aria-label="Search events"
+                style="width:100%;padding:14px;border-radius:10px;border:1px solid #ccc;font-size:16px;"
+            >
+            <p id="searchStatus" aria-live="polite"></p>
+        </div>
+
+        <!-- AJAX RESULTS -->
+        <div class="events-grid" id="eventResults">
+
+            {% for event in events %}
+
+            <article class="event-card" id="{{ event.category|lower }}">
+
+                <div class="event-image">
+                    <img src="{{ event.display_image }}" alt="{{ event.event_name }}">
+
+                    <span class="event-badge">
+                        {{ event.category|upper }}
+                    </span>
+
+                    <!-- EVENT STATUS -->
+                    {% if event.status == "Completed" %}
+                        <span class="sold-out-badge">COMPLETED</span>
+
+                    {% elif event.status == "Cancelled" %}
+                        <span class="sold-out-badge">CANCELLED</span>
+
+                    {% elif event.sold_out %}
+                        <span class="sold-out-badge">SOLD OUT</span>
+                    {% endif %}
+                </div>
+
+                <div class="event-details">
+
+                    <h3>{{ event.event_name }}</h3>
+
+                    <p>{{ event.description }}</p>
+
+                    <p class="event-location">
+                        📍 {{ event.location }}
+                    </p>
+
+                    <div class="event-bottom">
+
+                        <span class="event-price">
+                            ₹{{ event.ticket_price }}
+                            <small>/ person</small>
+                        </span>
+
+                        <!-- BOOKING BUTTON BASED ON STATUS -->
+                        {% if event.status == "Completed" %}
+
+                            <button class="button" disabled>
+                                Event Completed
+                            </button>
+
+                        {% elif event.status == "Cancelled" %}
+
+                            <button class="button" disabled>
+                                Event Cancelled
+                            </button>
+
+                        {% elif event.sold_out %}
+
+                            <button class="button" disabled>
+                                Sold Out
+                            </button>
+
+                        {% else %}
+
+                            <a href="{% url 'bookings' %}?event={{ event.id }}"
+                               class="button">
+                                Book Now
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>No events are available right now.</p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="event-cta">
+        <h2>Make Your Next Weekend Special!</h2>
+        <p>Discover new experiences and create unforgettable memories.</p>
+        <a href="{% url 'bookings' %}" class="button">
+            Book Your Experience →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <h2>District Events</h2>
+    <p>Discover. Enjoy. Book.</p>
+    <p>© 2026 District Events. All rights reserved.</p>
+</footer>
+
+<script src="{% static 'script.js' %}"></script>
+<script src="{% static 'ajax.js' %}"></script>
+
+</body>
+</html>

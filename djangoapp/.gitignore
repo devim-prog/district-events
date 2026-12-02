@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+djangoproject/
+venv/
+.venv/
+
+# Django database and backups
+*.sqlite3
+
+# Secret files
+.env
+
+# Editor settings
+.vscode/

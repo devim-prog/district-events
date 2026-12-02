@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Session and Cookie Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2 {
+            color: #172554;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .count {
+            font-size: 35px;
+            font-weight: bold;
+            color: #5145CD;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #5145CD;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3F35AE;
+        }
+
+        .clear-button {
+            background: #dc3545;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #5145CD;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Lab 7: Sessions and Cookies</h1>
+
+    <!-- SESSION SECTION -->
+    <div class="card">
+
+        <h2>Session Management</h2>
+
+        <p>
+            A session stores information about a user's activity
+            on the server.
+        </p>
+
+        <p>Your number of visits to this page:</p>
+
+        <div class="count">
+            {{ visit_count }}
+        </div>
+
+        <p>
+            This visit count is stored using Django sessions.
+        </p>
+
+    </div>
+
+    <!-- COOKIE SECTION -->
+    <div class="card">
+
+        <h2>Cookie Management</h2>
+
+        <p>
+            A cookie stores small information in the user's browser.
+        </p>
+
+        {% if remembered_name %}
+
+            <p>
+                Welcome back, <strong>{{ remembered_name }}</strong>!
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" name="clear_cookie"
+                        class="clear-button">
+                    Clear Cookie
+                </button>
+            </form>
+
+        {% else %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Enter your name:</label>
+
+                <input type="text" name="username"
+                       placeholder="Enter your name" required>
+
+                <button type="submit" name="remember_name">
+                    Remember Me
+                </button>
+            </form>
+
+        {% endif %}
+
+    </div>
+
+    <a href="{% url 'home' %}" class="back-link">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

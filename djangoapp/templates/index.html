@@ -1,0 +1,641 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Events | Home</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .home-page {
+            width: 90%;
+            max-width: 1250px;
+            margin: 35px auto;
+        }
+
+        /* HERO SECTION */
+        .home-hero {
+            min-height: 440px;
+            padding: 65px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            color: white;
+            background-color: #172554 !important;
+            background-image:
+                linear-gradient(
+                    90deg,
+                    rgba(23, 37, 84, 0.90),
+                    rgba(23, 37, 84, 0.40)
+                ),
+                url("{% static 'home.jpg' %}") !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+            box-shadow: 0 10px 35px rgba(23, 37, 84, 0.12);
+        }
+
+        .home-hero-content {
+            max-width: 650px;
+        }
+
+        .home-hero .tag {
+            color: #FF9C8F;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .home-hero h2 {
+            color: white;
+            font-size: clamp(36px, 5vw, 60px);
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        .home-hero h2 span {
+            color: #FF9C8F;
+        }
+
+        .home-hero p {
+            color: #FFFFFF;
+            font-size: 17px;
+            max-width: 550px;
+        }
+
+        .home-button {
+            display: inline-block;
+            background: #FF6B5A;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            margin-top: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #E65345;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+        .home-section {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            margin-top: 30px;
+            box-shadow: 0 10px 35px rgba(23, 37, 84, 0.08);
+        }
+
+        .home-section h2 {
+            color: #172554;
+            font-size: 29px;
+        }
+
+        .home-section .subtitle {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* CATEGORY CARDS */
+        .home-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 30px;
+        }
+
+        .home-feature {
+            background: linear-gradient(145deg, #F8F7FF, #F1F0FC);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid #E5E7F2;
+            transition: all 0.3s ease;
+            min-height: 230px;
+        }
+
+        .home-feature:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 30px rgba(23, 37, 84, 0.12);
+            border-color: #C7C3F4;
+        }
+
+        .feature-icon {
+            font-size: 38px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .home-feature h3 {
+            color: #172554;
+            margin-top: 12px;
+            margin-bottom: 14px;
+            font-size: 21px;
+        }
+
+        .home-feature p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* DISTRICT MEMORIES */
+        .memories-section {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #172554, #37358A, #5145CD);
+            padding: 55px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 12px 35px rgba(23, 37, 84, 0.16);
+        }
+
+        .memories-section::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -120px;
+            right: -80px;
+        }
+
+        .memories-section::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(255, 156, 143, 0.08);
+            bottom: -100px;
+            right: 180px;
+        }
+
+        .memories-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+        }
+
+        .memories-label {
+            color: #FF9C8F;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .memories-section h2 {
+            color: white;
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .memories-section p {
+            color: #E2E8F0;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+        .memories-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFF;
+            color: #172554 !important;
+            text-decoration: none;
+            padding: 15px 26px;
+            border-radius: 10px;
+            margin-top: 22px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .memories-button:hover {
+            background: #FF9C8F;
+            color: #172554 !important;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .memories-button span {
+            transition: transform 0.3s ease;
+        }
+
+        .memories-button:hover span {
+            transform: translateX(4px);
+        }
+
+        /* HOW IT WORKS */
+        .home-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .home-step {
+            padding: 25px;
+            border-left: 4px solid #FF6B5A;
+            background: #F8FAFC;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .home-step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(23, 37, 84, 0.08);
+        }
+
+        .home-step h3 {
+            color: #172554;
+        }
+
+        .home-step p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* CALL TO ACTION */
+        .home-cta {
+            background: linear-gradient(120deg, #172554, #5145CD) !important;
+            color: white !important;
+            text-align: center;
+            padding: 65px 25px;
+            border-radius: 18px;
+            margin-top: 30px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .home-cta h2 {
+            color: white !important;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .home-cta p {
+            color: #FFFFFF !important;
+            font-size: 17px;
+        }
+
+        .home-cta .home-button {
+            background: #FF6B5A !important;
+            color: white !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            .home-page {
+                width: 94%;
+            }
+
+            .home-hero {
+                padding: 30px;
+                min-height: 350px;
+            }
+
+            .home-features,
+            .home-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .home-section,
+            .memories-section {
+                padding: 25px;
+            }
+
+            .memories-section h2 {
+                font-size: 28px;
+            }
+
+            .home-feature {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .home-hero h2 {
+                font-size: 36px;
+            }
+
+            .home-section h2 {
+                font-size: 25px;
+            }
+
+            .memories-section {
+                padding: 28px 22px;
+            }
+        }
+        /* DISTRICT MEMORIES - LIGHT DESIGN */
+.memories-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FFFFFF, #F3F0FF) !important;
+    padding: 55px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 10px 30px rgba(23, 37, 84, 0.07);
+    border: 1px solid #E8E5F5;
+}
+
+.memories-section::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(100, 80, 200, 0.06);
+    top: -120px;
+    right: -80px;
+}
+
+.memories-section::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255, 107, 90, 0.07);
+    bottom: -100px;
+    right: 180px;
+}
+
+.memories-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+}
+
+.memories-label {
+    color: #6355C7 !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.memories-section h2 {
+    color: #172554 !important;
+    font-size: 34px;
+    margin-bottom: 18px;
+}
+
+.memories-section p {
+    color: #64748B !important;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.memories-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #5145CD !important;
+    color: white !important;
+    text-decoration: none;
+    padding: 15px 26px;
+    border-radius: 10px;
+    margin-top: 22px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.memories-button:hover {
+    background: #37358A !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(81, 69, 205, 0.18);
+}
+
+.memories-button span {
+    transition: transform 0.3s ease;
+}
+
+.memories-button:hover span {
+    transform: translateX(4px);
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>District Events</h1>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'events' %}">Explore Events</a>
+            <a href="{% url 'bookings' %}">Book Now</a>
+            <a href="{% url 'gallery' %}">Gallery</a>
+
+            <form method="POST" action="{% url 'logout' %}"
+                  style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="home-page">
+
+        <!-- HERO -->
+        <section class="home-hero">
+            <div class="home-hero-content">
+
+                <p class="tag">WELCOME TO DISTRICT EVENTS</p>
+
+                <h2>
+                    Life is better with
+                    <span>experiences.</span>
+                </h2>
+
+                <p>
+                    Discover exciting concerts, comedy shows, food festivals
+                    and cultural experiences. Find something you love and
+                    make every moment special.
+                </p>
+
+                <a href="{% url 'events' %}" class="home-button">
+                    Explore Events →
+                </a>
+
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section class="home-section">
+
+            <h2>More Than Just Events</h2>
+
+            <p class="subtitle">
+                District Events brings together exciting experiences
+                happening around the city, all in one place.
+            </p>
+
+            <p>
+                Whether you enjoy music, food, art, sports or entertainment,
+                there is always something new to discover. Browse events,
+                check the details and book your tickets easily.
+            </p>
+
+        </section>
+
+        <!-- FEATURES -->
+        <section class="home-section">
+
+            <h2>What Can You Discover?</h2>
+
+            <p class="subtitle">
+                Find experiences that match your interests.
+            </p>
+
+            <div class="home-features">
+
+                <div class="home-feature">
+                    <span class="feature-icon">🎵</span>
+
+                    <h3>Live Entertainment</h3>
+
+                    <p>
+                        Enjoy live concerts, music shows and comedy
+                        performances.
+                    </p>
+                </div>
+
+                <div class="home-feature">
+                    <span class="feature-icon">🍔</span>
+
+                    <h3>Food Experiences</h3>
+
+                    <p>
+                        Explore food festivals and discover different
+                        cuisines and flavours.
+                    </p>
+                </div>
+
+                <div class="home-feature">
+                    <span class="feature-icon">🎭</span>
+
+                    <h3>Arts and Culture</h3>
+
+                    <p>
+                        Experience creative performances, cultural
+                        programmes and art events.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- DISTRICT MEMORIES -->
+        <section class="memories-section">
+
+            <div class="memories-content">
+
+                <p class="memories-label">
+                    Moments Worth Remembering
+                </p>
+
+                <h2>District Memories</h2>
+
+                <p>
+                    Every event tells a story. Share your experiences,
+                    upload your favourite photographs and relive the
+                    special moments captured by our community.
+                </p>
+
+                <a href="{% url 'gallery' %}" class="memories-button">
+                    Explore Memories <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="home-section">
+
+            <h2>How It Works</h2>
+
+            <p class="subtitle">
+                Booking your next experience is simple.
+            </p>
+
+            <div class="home-steps">
+
+                <div class="home-step">
+                    <h3>01. Discover</h3>
+
+                    <p>
+                        Browse the Events page and find an event
+                        that interests you.
+                    </p>
+                </div>
+
+                <div class="home-step">
+                    <h3>02. Choose</h3>
+
+                    <p>
+                        Check the event details, venue and ticket price.
+                    </p>
+                </div>
+
+                <div class="home-step">
+                    <h3>03. Book</h3>
+
+                    <p>
+                        Fill in the booking form and submit your
+                        ticket request.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="home-cta">
+
+            <h2>Your Next Experience Awaits!</h2>
+
+            <p>
+                Don't miss out on exciting things happening around you.
+            </p>
+
+            <a href="{% url 'events' %}" class="home-button">
+                Find Your Event →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>District Events</strong></p>
+        <p>Discover. Enjoy. Book.</p>
+        <p>&copy; 2026 District Events. All rights reserved.</p>
+    </footer>
+
+    <script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

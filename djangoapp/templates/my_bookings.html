@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | District Events</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        .my-bookings-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .booking-card h3 {
+            color: #008080;
+            margin-bottom: 15px;
+        }
+
+        .booking-card p {
+            margin: 8px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #008080;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="my-bookings-container">
+
+        <h1>My Bookings</h1>
+        <p>Here you can view all the events you have booked.</p>
+
+        {% if bookings %}
+
+            {% for booking in bookings %}
+
+                <div class="booking-card">
+
+                    <h3>{{ booking.event }}</h3>
+
+                    <p><strong>Name:</strong> {{ booking.name }}</p>
+                    <p><strong>Email:</strong> {{ booking.email }}</p>
+                    <p><strong>Tickets:</strong> {{ booking.tickets }}</p>
+                    <p><strong>Event Date:</strong> {{ booking.date }}</p>
+                    <p><strong>Payment Method:</strong> {{ booking.payment_method }}</p>
+
+                    {% if booking.message %}
+                        <p><strong>Message:</strong> {{ booking.message }}</p>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h3>You haven't booked any events yet!</h3>
+                <p>Explore our events and book your tickets.</p>
+            </div>
+
+        {% endif %}
+
+        <a href="{% url 'events' %}" class="back-button">Explore Events</a>
+        <a href="{% url 'user_dashboard' %}" class="back-button">Dashboard</a>
+
+    </div>
+
+</body>
+</html>

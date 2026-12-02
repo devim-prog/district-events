@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - District Events</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F7FA;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .box {
+            background-color: white;
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        a {
+            display: inline-block;
+            background-color: #FF6B5A;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #e65345;
+        }
+
+        button {
+            background-color: #172554;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #263b70;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Welcome Admin!</h1>
+
+        <h2>Administrator Dashboard</h2>
+
+        <p>You have administrator access.</p>
+
+        <a href="{% url 'booking_list' %}">Manage Bookings</a>
+
+        <a href="{% url 'manage_events' %}">Manage Events</a>
+
+        <a href="{% url 'admin_activity' %}">View All User Activity</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

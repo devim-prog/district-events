@@ -1,0 +1,138 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bookings - District Events</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #F5F7FA;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #172554;
+            color: white;
+        }
+
+        .edit {
+            background-color: #2563EB;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .delete {
+            background-color: #DC2626;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add {
+            display: inline-block;
+            background-color: #FF6B5A;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>District Events - All Bookings</h1>
+
+    <a href="{% url 'bookings' %}" class="add">Add New Booking</a>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Event</th>
+            <th>Tickets</th>
+            <th>Date</th>
+            <th>Payment</th>
+            <th>Message</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for booking in bookings %}
+
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.name }}</td>
+            <td>{{ booking.email }}</td>
+            <td>{{ booking.event }}</td>
+            <td>{{ booking.tickets }}</td>
+            <td>{{ booking.date }}</td>
+            <td>{{ booking.payment_method }}</td>
+            <td>{{ booking.message }}</td>
+
+            <td>
+                <a href="{% url 'update_booking' booking.id %}"
+                   class="edit">Edit</a>
+
+                <form method="POST"
+                      action="{% url 'delete_booking' booking.id %}"
+                      style="display:inline;">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="delete"
+                            onclick="return confirm('Are you sure you want to delete this booking?')">
+                        Delete
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="9">No bookings available.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</body>
+</html>

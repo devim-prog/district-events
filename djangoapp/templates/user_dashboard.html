@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard - District Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #F5F7FA;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .box {
+            background-color: white;
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #FF6B5A;
+            color: white;
+            padding: 12px 20px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #e65345;
+        }
+
+        button {
+            background-color: #172554;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #263b70;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Welcome User!</h1>
+
+        <h2>User Dashboard</h2>
+
+        <p>You have normal user access.</p>
+
+        <a href="{% url 'home' %}">View Events</a>
+
+        <!-- My Bookings -->
+        <a href="{% url 'my_bookings' %}">My Bookings</a>
+
+        <!-- My Activity Dashboard -->
+        <a href="{% url 'my_activity' %}">View My Activity</a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

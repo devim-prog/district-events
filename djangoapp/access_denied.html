@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied - District Events</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #F5F7FA;
+            text-align: center;
+            padding: 60px;
+        }
+
+        .box {
+            background-color: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #DC2626;
+        }
+
+        p {
+            color: #172554;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #FF6B5A;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Access Denied!</h1>
+
+        <p>You do not have permission to access this page.</p>
+
+        <a href="{% url 'home' %}">Go Home</a>
+
+    </div>
+
+</body>
+</html>

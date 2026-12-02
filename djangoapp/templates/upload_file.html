@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Event File</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F7FA;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #172554;
+            text-align: center;
+        }
+
+        input {
+            margin: 15px 0;
+        }
+
+        button {
+            background: #5145CD;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #5145CD;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Upload Event File</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Upload File</button>
+    </form>
+
+    <p><a href="{% url 'file_list' %}">View Uploaded Files</a></p>
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+</div>
+
+</body>
+</html>
+```

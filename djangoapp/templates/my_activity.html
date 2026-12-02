@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Activity</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8f5;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: teal;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: teal;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: teal;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>My Activity Dashboard</h1>
+
+    <p>Here you can view the pages you have visited.</p>
+
+    <table>
+        <tr>
+            <th>Page Visited</th>
+            <th>Date and Time</th>
+        </tr>
+
+        {% for activity in activities %}
+        <tr>
+            <td>{{ activity.page }}</td>
+            <td>{{ activity.visited_at|date:"d-m-Y H:i:s" }}</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="2">No activity recorded yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</div>
+
+</body>
+</html>

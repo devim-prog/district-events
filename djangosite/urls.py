@@ -9,7 +9,7 @@ urlpatterns = [
     path('', include('djangoapp.urls')),
 ]
 
-# Serve media files for this project demo
+# Serve media files
 urlpatterns += static(
     settings.MEDIA_URL,
     document_root=settings.MEDIA_ROOT
